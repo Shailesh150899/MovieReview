@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReviewAll • Movie Reviews</title>
+<link rel="icon" type="image/png" href="assets/img/logo-removebg-preview.png">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body class="ra-body">
+  <!-- TOP NAV -->
+  <nav class="navbar navbar-expand-lg ra-nav sticky-top">
+    <div class="container">
+     <a class="navbar-brand ra-brand" href="#">
+  <img src="assets/img/logo-removebg-preview.png" alt="ReviewAll Logo" class="ra-logo">
+</a>
+
+      <button class="navbar-toggler ra-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#raNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="raNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 ra-links">
+          <li class="nav-item"><a class="nav-link" href="#browse">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="#top">Top Rated</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="ra-hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="ra-kicker">Hollywood • Bollywood • South • Tollywood • Sandalwood</div>
+          <h1 class="ra-title">Find movies fast. See ratings. Read quick reviews.</h1>
+          <p class="ra-sub">
+            ReviewAll par aapko Hollywood, Bollywood aur South movies ke reviews, ratings aur trailers milenge.
+  Fast search karo, trending movies dekho, aur best picks choose karo — mobile & desktop dono me perfect.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn ra-btn-primary" href="#browse">Start Browsing</a>
+            <button class="btn ra-btn-ghost" id="btnShowSetup">How it works</button>
+          </div>
+
+          <div class="ra-mini mt-4">
+  <div class="ra-mini-box">
+    <div class="ra-mini-label">🎬 Movies</div>
+    <div class="ra-mini-value">Hollywood • Bollywood • South</div>
+  </div>
+
+  <div class="ra-mini-box">
+    <div class="ra-mini-label">⭐ Ratings</div>
+    <div class="ra-mini-value">Trusted movie scores</div>
+  </div>
+
+  <div class="ra-mini-box">
+    <div class="ra-mini-label">▶️ Trailers</div>
+    <div class="ra-mini-value">Watch before you decide</div>
+  </div>
+</div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="ra-heroPoster">
+    <img src="assets/img/POSTER.png" alt="ReviewAll Poster" class="ra-heroPosterImg">
+  </div>
+          <div class="ra-note mt-3">
+            Trusted movie reviews, honest ratings aur latest trailers — sab kuch ek hi jagah.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BROWSE -->
+  <section id="browse" class="ra-section">
+    <div class="container">
+      <div class="ra-sectionHead">
+        <h2 class="ra-h2">Browse by Industry</h2>
+        <p class="ra-p">Choose a category, search a movie, and open details for rating + overview.</p>
+      </div>
+
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-6">
+          <label class="form-label ra-label">Category</label>
+          <div class="ra-pillbar" id="categoryBar">
+            <!-- pills injected by JS -->
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <label class="form-label ra-label">Search</label>
+          <div class="input-group ra-inputGroup">
+            <span class="input-group-text ra-inputIcon">🔎</span>
+            <input id="searchInput" type="text" class="form-control ra-input" placeholder="Search movies (e.g., Dangal, RRR, Avengers)" />
+          </div>
+        </div>
+
+        <div class="col-lg-2 d-grid">
+          <button id="btnSearch" class="btn ra-btn-primary">Search</button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+        <div class="ra-muted" id="statusText">Ready.</div>
+        <div class="d-flex gap-2 align-items-center">
+          <select id="sortSelect" class="form-select ra-select">
+            <option value="popularity.desc">Sort: Popularity</option>
+            <option value="vote_average.desc">Sort: Rating</option>
+            <option value="release_date.desc">Sort: Newest</option>
+          </select>
+          <button id="btnRefresh" class="btn ra-btn-ghost">Refresh</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-1" id="grid">
+        <!-- cards injected by JS -->
+      </div>
+
+      <div class="d-flex justify-content-center mt-4">
+        <button id="btnLoadMore" class="btn ra-btn-ghost">Load More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP RATED -->
+  <section id="top" class="ra-section ra-sectionAlt">
+    <div class="container">
+      <div class="ra-sectionHead">
+        <h2 class="ra-h2">Top Rated Picks</h2>
+        <p class="ra-p">Auto-picks from current category using high vote average. (You can change logic in app.js)</p>
+      </div>
+
+      <div class="row g-3" id="topGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="ra-section">
+    <div class="container">
+      <div class="ra-sectionHead">
+        <h2 class="ra-h2">About ReviewAll</h2>
+        <p class="ra-p">
+          ReviewAll ek clean aur fast movie review platform hai jahan aap trending movies, ratings, trailers
+  aur short reviews ek hi jagah par dekh sakte ho. Simple UI, quick loading, aur best experience.
+        </p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="ra-cardInfo">
+            <div class="ra-cardInfoTitle">✅ Responsive</div>
+            <div class="ra-cardInfoText">Mobile, tablet aur desktop par perfect fit. Smooth layout aur clean cards.</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ra-cardInfo">
+            <div class="ra-cardInfoTitle">⚡ Fast Browsing</div>
+            <div class="ra-cardInfoText">Quick search, fast scrolling, aur instant movie details — without confusion.</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ra-cardInfo">
+            <div class="ra-cardInfoTitle">🎬 Reviews & Trailers</div>
+            <div class="ra-cardInfoText">Ratings, overview aur trailer link ke saath movie details ek click me.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ra-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>© <span id="year"></span> ReviewAll. All rights reserved.</div>
+      <div class="ra-footLinks">
+        <a href="#browse">Browse</a>
+        <a href="#top">Top</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAILS MODAL -->
+  <div class="modal fade" id="movieModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content ra-modal">
+        <div class="modal-header ra-modalHead">
+          <h5 class="modal-title" id="movieTitle">Movie</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <img id="moviePoster" class="img-fluid ra-modalPoster" alt="poster" />
+            </div>
+            <div class="col-md-8">
+              <div class="ra-meta">
+                <div class="ra-chip" id="movieRuntime">Runtime: —</div>
+                <div class="ra-chip" id="movieGenres">Genres: —</div>
+                <div class="ra-chip" id="movieRelease">Release: —</div>
+              </div>
+
+              <div class="ra-ratingBox mt-3">
+                <div class="ra-ratingRow">
+                  <div class="ra-ratingLabel">TMDB</div>
+                  <div class="ra-ratingValue"><span id="tmdbRating">—</span><span class="ra-small">/10</span></div>
+                </div>
+                <div class="ra-ratingRow">
+                  <div class="ra-ratingLabel">IMDb</div>
+                  <div class="ra-ratingValue"><span id="imdbRating">—</span><span class="ra-small">/10</span></div>
+                </div>
+              </div>
+
+              <p class="ra-overview mt-3" id="movieOverview"></p>
+
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a id="tmdbLink" class="btn ra-btn-primary" target="_blank" rel="noreferrer">Open on TMDB</a>
+                <a id="trailerLink" class="btn ra-btn-ghost" target="_blank" rel="noreferrer">Watch Trailer</a>
+              </div>
+
+              <div class="ra-muted mt-2" id="imdbHint">
+                IMDb rating shows only if you add OMDb API key in <code>assets/config.js</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer ra-modalFoot">
+          <button type="button" class="btn ra-btn-ghost" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP MODAL -->
+  <div class="modal fade" id="setupModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content ra-modal">
+        <div class="modal-header ra-modalHead">
+          <h5 class="modal-title">How ReviewAll Works</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+         <p>
+    ReviewAll ek simple aur fast movie review platform hai jahan aap
+    latest aur trending movies ke reviews, ratings aur trailers dekh sakte ho.
+  </p>
+
+  <ul class="mt-3">
+    <li>🎬 Hollywood, Bollywood aur South movies browse karo</li>
+    <li>⭐ Ratings aur short movie overview dekho</li>
+    <li>🔍 Movie name se fast search karo</li>
+    <li>▶️ Trailer ek click me open karo</li>
+    <li>📱 Mobile aur desktop dono me smooth experience</li>
+  </ul>
+
+  <p class="mt-3">
+    ReviewAll ka goal hai aapko movie choose karne me help karna —
+    bina confusion, bina extra steps.
+  </p>
+        <div class="modal-footer ra-modalFoot">
+          <button type="button" class="btn ra-btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/config.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
